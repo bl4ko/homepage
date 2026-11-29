@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-The `Dockerfile` base stage pins `node:<version>-alpine` by digest. The pinned digest lags Alpine security fixes (for example openssl), so the image scan (`osv_image.yml`) report CVEs that Alpine has already fixed.
+The `Dockerfile` base stage pins `node:<version>-alpine` by digest. The pinned digest lags Alpine security fixes (for example openssl), so the image scan (`osv_image.yml`) reports CVEs that Alpine has already fixed.
 
 ## Decision
 
