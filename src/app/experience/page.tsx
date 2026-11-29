@@ -12,14 +12,12 @@ function LiIcon({ reference }: { reference: any }) {
   return (
     <figure className="absolute left-0 stroke-cyan">
       <svg className="-rotate-90" width="75" height="75" viewBox="0 0 100 100">
-        {/* Outside circle */}
         <circle
           cx="75"
           cy="50"
           r="20"
           className="stroke-cyan stroke-[3px] fill-none"
         />
-        {/* Middle circle */}
         <motion.circle
           cx="75"
           cy="50"
@@ -29,7 +27,6 @@ function LiIcon({ reference }: { reference: any }) {
             pathLength: scrollYProgress,
           }}
         />
-        {/* Inner circle */}
         <circle
           cx="75"
           cy="50"
@@ -104,8 +101,6 @@ export default function Experience(): JSX.Element {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    // Start animation when the top of the element is 50% in viewport
-    // End animation when bottom of the element is above the end of the viewport
     offset: ["start center", "end end"],
   });
 

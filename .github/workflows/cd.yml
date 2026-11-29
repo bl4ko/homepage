@@ -13,7 +13,7 @@ jobs:
   build_and_push:
     runs-on: ubuntu-latest
     name: Build and push new image to container registries
-    permissions: # Permissions for GITHUB_TOKEN
+    permissions:
       contents: read
       packages: write
     steps:

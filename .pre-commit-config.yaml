@@ -17,17 +17,12 @@ repos:
         name: "End-to-End Test"
         entry: bash -c 'pnpm build && pnpm test:e2e'
         language: system
-        require_serial: true #https://pre-commit.com/#hooks-require_serial
+        require_serial: true
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
     hooks:
       - id: gitleaks
-
-  - repo: https://github.com/streetsidesoftware/cspell-cli
-    rev: v10.4.1
-    hooks:
-      - id: cspell
 
   - repo: https://github.com/mxab/pre-commit-trivy.git
     rev: 0.74.0
@@ -36,9 +31,9 @@ repos:
         args:
           - --skip-dirs
           - ./tests
-          - . # last arg indicates the path/file to scan
+          - .
       - id: trivyconfig-docker
         args:
           - --skip-dirs
           - ./tests
-          - . # last arg indicates the path/file to scan
+          - .

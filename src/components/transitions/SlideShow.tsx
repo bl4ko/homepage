@@ -5,8 +5,6 @@ import { useRef, useContext } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
 
-// Unresolved issued, framer motion on exit don't work: https://github.com/vercel/next.js/issues/49279
-// Workaround with frozen router: https://github.com/vercel/next.js/issues/49279#issuecomment-2461600967
 import { LayoutRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 
 function FrozenRouter(props: { children: React.ReactNode }) {
