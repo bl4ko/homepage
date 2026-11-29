@@ -1,8 +1,0 @@
-name: Spellcheck Action
-permissions:
-  contents: read
-on:
-  push:
-jobs:
-  spellcheck:
-    uses: bl4ko/shared-actions/.github/workflows/spellcheck.yml@93c21535505440a8547a7fc09649d654dccd1585 # main
