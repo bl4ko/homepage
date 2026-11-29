@@ -50,17 +50,12 @@ test("Test experience page", async ({ page }) => {
   await expect(newPage).toHaveURL("https://www.src.si/");
 });
 
-// Test theme toggle button
 test("Test theme toggle button", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  // Click the button
   await page.getByLabel("Toggle theme").click();
-  // Check that the html[data-theme] attribute is set to light
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  // Click the button again
   await page.getByLabel("Toggle theme").click();
-  // Check that the html[data-theme] attribute is set to dark
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });

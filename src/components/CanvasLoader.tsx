@@ -1,8 +1,4 @@
 "use client";
-/**
- * Component that loads a canvas. Also produces
- * a loading animation while the canvas is loading.
- */
 
 import { Html, useProgress } from "@react-three/drei";
 

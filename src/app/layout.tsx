@@ -37,7 +37,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Set data-theme before first paint to avoid a flash of unstyled background.
 const themeInitScript = `
 (function () {
   try {
@@ -64,21 +63,17 @@ const personJsonLd = {
   knowsAbout: ["Kubernetes", "Terraform", "ArgoCD", "DevOps", "Cloud-Native Architecture"],
 };
 
-// Font optimization
 const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400"],
 });
 
 export default function RootLayout({
-  // Layouts must accept a children prop.
-  // This will be populated with nested layouts or pages
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    // suppressHydrationWarning: themeInitScript sets data-theme before hydration
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
