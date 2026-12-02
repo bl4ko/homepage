@@ -1,6 +1,6 @@
 FROM node:24.22.1-alpine3.23@sha256:4b00b6d1aa138805aace94cc2482808f2b4f01e5e9c9f8cdc0e217fd70600ef9 AS base
 
-RUN apk --no-cache upgrade
+RUN apk --no-cache upgrade && apk add --no-cache 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0'
 
 FROM base AS deps
 WORKDIR /app
