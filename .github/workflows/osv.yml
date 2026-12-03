@@ -11,4 +11,4 @@ permissions:
   contents: read
 jobs:
   scan-pr:
-    uses: "bl4ko/shared-actions/.github/workflows/osv.yml@5be14231956f93db115b31693074d6fc195e3383" # main
+    uses: "bl4ko/shared-actions/.github/workflows/osv.yml@a00f367dc9ea44f9be8e2a295322a54f6656a52b" # main
