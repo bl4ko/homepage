@@ -47,6 +47,9 @@
       "matchManagers": [
         "github-actions"
       ],
+      "matchPackageNames": [
+        "!bl4ko/shared-actions"
+      ],
       "automerge": true,
       "groupName": "github actions"
     },
