@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 jobs:
   osv_scan_image:
-    uses: bl4ko/shared-actions/.github/workflows/osv_image.yml@728f5e4e52ebd7d61ae43d4565238ea33b6c289d # main
+    uses: bl4ko/shared-actions/.github/workflows/osv_image.yml@5785208f2181cd7f3521da60a0bfba12512ca9f1 # main
     permissions:
       contents: read
       packages: write

@@ -9,7 +9,7 @@ on:
 
 jobs:
   linkChecker:
-    uses: bl4ko/shared-actions/.github/workflows/links.yml@728f5e4e52ebd7d61ae43d4565238ea33b6c289d # main
+    uses: bl4ko/shared-actions/.github/workflows/links.yml@5785208f2181cd7f3521da60a0bfba12512ca9f1 # main
     secrets:
       APP_ID: ${{ secrets.APP_ID }}
       APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
