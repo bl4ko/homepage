@@ -5,6 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial, Preload } from "@react-three/drei";
 import { useReducedMotion } from "motion/react";
 import * as THREE from "three";
+import { useWebGLSupport } from "./useWebGLSupport";
 
 const randomInSphere = (numPoints: number, radius: number) => {
   const positions = new Float32Array(numPoints * 3);
@@ -47,6 +48,12 @@ const Stars = (props: any) => {
 };
 
 const StarsCanvas = () => {
+  const webGLSupported = useWebGLSupport();
+
+  if (!webGLSupported) {
+    return null;
+  }
+
   return (
     <div className="fixed inset-0 w-full h-full z-[-1]">
       <Canvas camera={{ position: [0, 0, 1] }}>
