@@ -103,3 +103,46 @@ button {
   margin-bottom: 1rem;
   color: var(--text-secondary);
 }
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page-slide-exit) {
+  animation: 150ms ease-in both page-slide-out;
+}
+
+::view-transition-new(.page-slide-enter) {
+  animation: 300ms ease-out 150ms both page-slide-in;
+}
+
+@keyframes page-slide-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+}
+
+@keyframes page-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
