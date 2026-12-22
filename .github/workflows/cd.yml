@@ -4,6 +4,9 @@ on:
   push:
     tags:
       - "v*.*.*"
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -17,6 +20,21 @@ jobs:
       contents: read
       packages: write
     steps:
+      - name: Resolve source and image tag
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            source="$GITHUB_REF_NAME"
+            image="$source"
+          else
+            source="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+            image="$source-$GITHUB_RUN_NUMBER"
+          fi
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+
       - name: Login to dockerhub
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
@@ -39,10 +57,11 @@ jobs:
       - name: Build and push final image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
+          context: ${{ github.server_url }}/${{ github.repository }}.git#refs/tags/${{ steps.tag.outputs.source }}
           platforms: linux/amd64,linux/arm64
           tags: |
             bl4ko/homepage:latest
-            bl4ko/homepage:${{ github.ref_name }}
+            bl4ko/homepage:${{ steps.tag.outputs.image }}
             ghcr.io/bl4ko/homepage:latest
-            ghcr.io/bl4ko/homepage:${{ github.ref_name }}
+            ghcr.io/bl4ko/homepage:${{ steps.tag.outputs.image }}
           push: true
