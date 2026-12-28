@@ -35,12 +35,6 @@ jobs:
           echo "source=$source" >> "$GITHUB_OUTPUT"
           echo "image=$image" >> "$GITHUB_OUTPUT"
 
-      - name: Login to dockerhub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
-        with:
-          username: bl4ko
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
       - name: Login to ghcr.io
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
@@ -60,8 +54,6 @@ jobs:
           context: ${{ github.server_url }}/${{ github.repository }}.git#refs/tags/${{ steps.tag.outputs.source }}
           platforms: linux/amd64,linux/arm64
           tags: |
-            bl4ko/homepage:latest
-            bl4ko/homepage:${{ steps.tag.outputs.image }}
             ghcr.io/bl4ko/homepage:latest
             ghcr.io/bl4ko/homepage:${{ steps.tag.outputs.image }}
           push: true
