@@ -21,7 +21,7 @@ const randomInSphere = (numPoints: number, radius: number) => {
   return positions;
 };
 
-const Stars = (props: any) => {
+const Stars = () => {
   const ref = useRef<THREE.Points>(null);
   const [sphere] = useState(() => randomInSphere(5000, 1.2));
   const reducedMotion = useReducedMotion();
@@ -34,7 +34,7 @@ const Stars = (props: any) => {
 
   return (
     <group rotation={[0, 0, 0]}>
-      <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
+      <Points ref={ref} positions={sphere} stride={3} frustumCulled>
         <PointMaterial
           transparent
           color="#f272c8"

@@ -14,6 +14,13 @@ export default defineConfig([
     rules: {
       "no-unused-vars": "warn",
       semi: ["error", "always"],
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "TSAnyKeyword",
+          message: "Avoid explicit any; use a specific type or unknown.",
+        },
+      ],
     },
   },
 ]);

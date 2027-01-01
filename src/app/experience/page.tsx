@@ -2,9 +2,9 @@
 
 import { motion, useScroll } from "motion/react";
 import { Experience as ExperienceType, experiences } from "@/constants";
-import { useRef, JSX } from "react";
+import { useRef, JSX, RefObject } from "react";
 
-function LiIcon({ reference }: { reference: any }) {
+function LiIcon({ reference }: { reference: RefObject<HTMLLIElement | null> }) {
   const { scrollYProgress } = useScroll({
     target: reference,
     offset: ["start end", "end end"],
@@ -45,7 +45,7 @@ function Details({
   experience: ExperienceType;
   index: number;
 }) {
-  const ref = useRef(null);
+  const ref = useRef<HTMLLIElement>(null);
 
   return (
     <li
