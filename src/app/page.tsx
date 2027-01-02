@@ -65,6 +65,7 @@ export default function Home() {
               alt="Gašper Oblak"
               width={100}
               height={100}
+              preload
             />
           </div>
         </div>
