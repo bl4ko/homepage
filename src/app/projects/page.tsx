@@ -1,7 +1,5 @@
-"use client";
 import { projects, Project, Color, contributions, Contribution } from "@/constants";
-import { motion } from "motion/react";
-import { JSX } from "react";
+import { CSSProperties, JSX } from "react";
 
 type ColorClassesType = Record<Color, string>;
 
@@ -40,27 +38,40 @@ function getAllProjects(): UnifiedProject[] {
   return [...authored, ...contributed];
 }
 
-function ProjectCard({ project, index }: { project: UnifiedProject; index: number }): JSX.Element {
+function ProjectCard({
+  project,
+  index,
+}: {
+  project: UnifiedProject;
+  index: number;
+}): JSX.Element {
+  const style = {
+    "--stagger-delay": `${Math.min(index * 18, 165)}ms`,
+  } as CSSProperties;
+
   return (
-    <motion.a
+    <a
       href={project.url || undefined}
       target={project.url ? "_blank" : undefined}
-      transition={{ delay: 0.1 * index, type: "spring", duration: 5 }}
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="playwright-card bg-secondary p-5 rounded-2xl border border-green/10 no-underline hover:border-green/30 transition-colors duration-200 flex flex-col"
+      rel={project.url ? "noopener noreferrer" : undefined}
+      style={style}
+      className="playwright-card stagger-item bg-secondary p-5 rounded-2xl border border-green/10 no-underline hover:border-green/30 transition-colors duration-150 flex flex-col"
     >
       <div className="flex items-center justify-between mb-3">
         <h3 className="font-bold text-green">{project.name}</h3>
-        <span className={`text-xs px-2 py-0.5 rounded-full ${
-          project.role === "Author"
-            ? "bg-green/15 text-green"
-            : "bg-cyan/15 text-cyan"
-        }`}>
+        <span
+          className={`text-xs px-2 py-0.5 rounded-full ${
+            project.role === "Author"
+              ? "bg-green/15 text-green"
+              : "bg-cyan/15 text-cyan"
+          }`}
+        >
           {project.role}
         </span>
       </div>
-      <p className="text-text-secondary text-sm flex-grow">{project.description}</p>
+      <p className="text-text-secondary text-sm flex-grow">
+        {project.description}
+      </p>
       {project.tags && project.tags.length > 0 && (
         <div className="flex flex-wrap mt-3 gap-2">
           {project.tags.map((tag, i) => (
@@ -73,7 +84,7 @@ function ProjectCard({ project, index }: { project: UnifiedProject; index: numbe
           ))}
         </div>
       )}
-    </motion.a>
+    </a>
   );
 }
 

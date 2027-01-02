@@ -1,5 +1,4 @@
 import EarthCanvas from "@/components/canvas/Earth";
-import { ThemeProvider } from "@/context/ThemeProvider";
 import SlideShow from "@/components/transitions/SlideShow";
 import { JetBrains_Mono } from "next/font/google";
 import Footer from "@/components/footer";
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
     url: "https://bl4ko.com",
     siteName: "Gašper Oblak",
     type: "website",
-    images: [{ url: "/images/profile.png", width: 1024, height: 1024, alt: "Gašper Oblak" }],
+    images: [{ url: "/images/profile.png", width: 512, height: 512, alt: "Gašper Oblak" }],
   },
   twitter: {
     card: "summary",
@@ -83,17 +82,15 @@ export default function RootLayout({
         />
       </head>
       <body className={jetBrainsMono.className}>
-        <ThemeProvider>
-          <StarsCanvas />
-          <Navbar />
-          <main className="relative pb-8 h-full">
-            <div className="text-base md:text-lg max-w-6xl pt-14 mx-auto xl:px-16 lg:px-12 md:px-10 xs:px-8 px-4">
-              <EarthCanvas />
-              <SlideShow>{children}</SlideShow>
-              <Footer />
-            </div>
-          </main>
-        </ThemeProvider>
+        <StarsCanvas />
+        <Navbar />
+        <main className="relative pb-8 h-full">
+          <div className="text-base md:text-lg max-w-6xl pt-14 mx-auto xl:px-16 lg:px-12 md:px-10 xs:px-8 px-4">
+            <EarthCanvas />
+            <SlideShow>{children}</SlideShow>
+            <Footer />
+          </div>
+        </main>
       </body>
     </html>
   );
