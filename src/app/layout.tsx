@@ -87,8 +87,10 @@ export default function RootLayout({
         <main className="relative pb-8 h-full">
           <div className="text-base md:text-lg max-w-6xl pt-14 mx-auto xl:px-16 lg:px-12 md:px-10 xs:px-8 px-4">
             <EarthCanvas />
-            <SlideShow>{children}</SlideShow>
-            <Footer />
+            <SlideShow>
+              {children}
+              <Footer />
+            </SlideShow>
           </div>
         </main>
       </body>

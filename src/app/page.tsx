@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import SocialIcon from "@/components/social-icons";
-import { JSX } from "react";
+import { CSSProperties, JSX } from "react";
 
 interface BioSectionProps {
   children: React.ReactNode;
@@ -48,9 +48,14 @@ const services = [
 ];
 
 export default function Home() {
+  const stagger = (ms: number) => ({ "--stagger-delay": `${ms}ms` }) as CSSProperties;
+
   return (
     <div>
-      <div className="my-6 md:flex items-center bg-secondary/50 rounded-xl p-5 border border-green/10">
+      <div
+        style={stagger(0)}
+        className="stagger-item my-6 md:flex items-center bg-secondary/50 rounded-xl p-5 border border-green/10"
+      >
         <div className="grow">
           <h1 className="text-2xl font-bold">Gašper Oblak</h1>
           <p className="text-green font-bold mt-1">DevOps Engineer</p>
@@ -71,7 +76,10 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="bg-secondary/50 rounded-xl p-5 border border-green/10 mt-4">
+      <div
+        style={stagger(55)}
+        className="stagger-item bg-secondary/50 rounded-xl p-5 border border-green/10 mt-4"
+      >
         <h2 className="section-title">About</h2>
         <p>
           I design and operate production Kubernetes platforms for companies that need reliable, secure infrastructure. My work spans the full stack: Terraform provisioning, GitOps delivery with ArgoCD, observability (Prometheus, Grafana, Loki), and security hardening (Vault, CrowdSec, Tetragon).
@@ -81,7 +89,10 @@ export default function Home() {
         </p>
       </div>
 
-      <div className="bg-secondary/50 rounded-xl p-5 border border-green/10 mt-4">
+      <div
+        style={stagger(110)}
+        className="stagger-item bg-secondary/50 rounded-xl p-5 border border-green/10 mt-4"
+      >
         <h2 className="section-title">Services</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {services.map((service) => (
@@ -93,7 +104,10 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="bg-secondary/50 rounded-xl p-5 border border-green/10 mt-4">
+      <div
+        style={stagger(165)}
+        className="stagger-item bg-secondary/50 rounded-xl p-5 border border-green/10 mt-4"
+      >
         <h2 className="section-title">Bio</h2>
 
         <BioSection>
@@ -123,7 +137,10 @@ export default function Home() {
         </BioSection>
       </div>
 
-      <div className="bg-secondary/50 rounded-xl p-5 border border-green/10 mt-4">
+      <div
+        style={stagger(220)}
+        className="stagger-item bg-secondary/50 rounded-xl p-5 border border-green/10 mt-4"
+      >
         <h2 className="section-title">Contact</h2>
         <p className="mb-4 text-text-secondary">Available for remote contract work.</p>
         <a

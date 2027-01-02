@@ -46,7 +46,7 @@ function ProjectCard({
   index: number;
 }): JSX.Element {
   const style = {
-    "--stagger-delay": `${Math.min(index * 18, 165)}ms`,
+    "--stagger-delay": `${Math.min(index * 40 + 40, 360)}ms`,
   } as CSSProperties;
 
   return (
@@ -93,7 +93,7 @@ export default function Projects(): JSX.Element {
 
   return (
     <>
-      <div className="text-center my-6">
+      <div className="stagger-item text-center my-6">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-text-secondary">
           Open Source
         </p>

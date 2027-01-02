@@ -1,9 +1,17 @@
 "use client";
-import { ViewTransition } from "react";
+
+import { ViewTransition, useEffect } from "react";
 import { usePathname } from "next/navigation";
+
+let hasNavigated = false;
 
 export default function SlideShow({ children }: { children: React.ReactNode }) {
   const path = usePathname();
+
+  useEffect(() => {
+    hasNavigated = true;
+  }, [path]);
+
   return (
     <ViewTransition
       key={path}
@@ -11,7 +19,9 @@ export default function SlideShow({ children }: { children: React.ReactNode }) {
       exit="page-slide-exit"
       default="none"
     >
-      <article>{children}</article>
+      <article className={hasNavigated ? "route-entered" : undefined}>
+        {children}
+      </article>
     </ViewTransition>
   );
 }
