@@ -84,7 +84,7 @@ export default function Experience(): JSX.Element {
       <div className="w-[75%] mx-auto relative">
         <div
           ref={lineRef}
-          className="absolute left-9 top-1 w-[4px] h-full bg-cyan origin-top shadow-3xl will-change-transform"
+          className="absolute left-9 top-1 w-[4px] h-full bg-cyan origin-top shadow-3xl will-change-transform transition-transform duration-300 ease-out"
         />
         <ul
           ref={listRef}
@@ -92,7 +92,7 @@ export default function Experience(): JSX.Element {
         >
           {experiences.map((experience: ExperienceType, index: number) => {
             const style = {
-              "--stagger-delay": `${index * 55}ms`,
+              "--stagger-delay": `${index * 95}ms`,
             } as CSSProperties;
 
             return (
@@ -126,7 +126,7 @@ export default function Experience(): JSX.Element {
                       r="20"
                       strokeDasharray={CIRCLE_CIRCUMFERENCE}
                       strokeDashoffset={0}
-                      className="stroke-[5px] fill-primary"
+                      className="stroke-[5px] fill-primary transition-[stroke-dashoffset] duration-300 ease-out"
                     />
                     <circle
                       cx="75"
